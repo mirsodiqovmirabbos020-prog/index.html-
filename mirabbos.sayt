@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Talking Image</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:Arial;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    transition:0.2s;
+}
+
+.talking{
+    animation: talk 0.3s infinite alternate;
+}
+
+@keyframes talk{
+    from{ transform: scale(1); }
+    to{ transform: scale(1.08); }
+}
+
+input{
+    margin-top:20px;
+    padding:10px;
+    width:250px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<img id="myImage" src="your-image.jpg" alt="Talking Image">
+
+<input type="text" id="text" placeholder="Matn yozing...">
+
+<button onclick="speak()">Gapirtirish</button>
+
+<script>
+function speak(){
+    let text = document.getElementById("text").value;
+    let image = document.getElementById("myImage");
+
+    if(text === "") return;
+
+    let speech = new SpeechSynthesisUtterance(text);
+    
+    speech.onstart = function(){
+        image.classList.add("talking");
+    }
+
+    speech.onend = function(){
+        image.classList.remove("talking");
+    }
+
+    speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
